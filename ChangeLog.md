@@ -1,15 +1,121 @@
 2011-06-19  Tao Liu  <taoliu@jimmy.harvard.edu>
-	Version 1.4.0
+	MACS version 2.0.3 (tag:alpha)
 
-	* Parser.py
+	* Rich output with qvalue, fold enrichment, and pileup height
 
-	Change all split() to split('\t'), so that MACS now split columns
-	in input reads alignment file only using tab.
+	Calculate q-values using a refined Benjaminiâ€“Hochbergâ€“Yekutieli
+	procedure:
 
-	* elandexport2bed.py, elandmulti2bed.py, elandresult2bed.py, sam2bed.py
+	http://en.wikipedia.org/wiki/False_discovery_rate#Dependent_tests
 
-	.py are all removed, so the commands are elandexport2bed,
-	elandmulti2bed, elandresult2bed and sam2bed.
+	Now we have a similiar xls output file as before. The differences
+	from previous file are:
+
+	1. Summit now is absolute summit, instead of relative summit
+	   position;
+	2. 'Pileup' is previous 'tag' column. It's the extended fragment
+	   pileup at the peak summit;
+	3. We now use '-log10(pvalue)' instead of '-10log10(pvalue)', so
+	   5.00 means 1e-5, simple and less confusing.
+	4. FDR column becomes '-log10(qvalue)' column.
+	5. The pileup, -log10pvalue, fold_enrichment and -log10qvalue are
+	   the values at the peak summit.
+
+	* Extra output files
+
+	NAME_pqtable.txt contains pvalue and qvalue relationships.
+
+	NAME_treat_pvalue.bdg and NAME_treat_qvalue.bdg store -log10pvalue
+	and -log10qvalue scores in BedGraph format. Nearby regions with
+	the same value are not merged.
+
+	* Separation of FeatIO.py
+
+	Its content has been divided into cPeakIO.pyx, cBedGraph.pyx, and
+	cFixWidthTrack.pyx. A modified bedGraphTrackI class was
+	implemented to store pileup, local lambda, pvalue, and qvalue
+	alltogether in cScoreTrack.pyx.
+
+	* Experimental option --half-ext
+
+	Suggested by NPS algorithm, I added an experimental option
+	--half-ext to let MACS only extends ChIP fragment around its
+	middle point for only 1/2 d.
+
+2011-06-12  Tao Liu  <taoliu@jimmy.harvard.edu>
+	MACS version 2.0.2 (tag:alpha)
+
+	* macs2
+
+	Add an error check to see if there is no common chromosome names
+	from treatment file and control file
+
+	* cPeakDetect.pyx, cFeatIO.pyx, cPileup.pyx
+
+	Reduce memory usage by removing deepcopy() calls.
+
+	* Modify README documents and others.
+
+2011-05-19  Tao Liu  <taoliu@jimmy.harvard.edu>
+	MACS Version 2.0.1 (tag:alpha)
+
+	* cPileup.pyx, cPeakDetect.pyx and peak calling process
+
+	Jie suggested me a brilliant simple method to pileup fragments
+	into bedGraph track. It works extremely faster than the previous
+	function, i.e, faster than MACS1.3 or MACS1.4. So I can include
+	large local lambda calculation in MACSv2 now. Now I generate three
+	bedGraphs for d-size local bias, slocal-size and llocal-size local
+	bias, and calculate the maximum local bias as local lambda
+	bedGraph track.
+
+	Minor: add_loc in bedGraphTrackI now can correctly merge the
+	region with its preceding region if their value are the same.
+
+	* macs2
+
+	Add an option to shift control tags before extension. By default,
+	control tags will be extended to both sides regardless of strand
+	information.
+
+2011-05-17  Tao Liu  <taoliu@jimmy.harvard.edu>
+	MACS Version 2.0.0 (tag:alpha)
+
+	* Use bedGraph type to store data internally and externally.
+
+	We can have theoretically one-basepair resolution profiles. 10
+	times smaller in filesize and even smaller after converting to
+	bigWig for visualization.
+
+	* Peak calling process modified. Better peak boundary detection.
+
+	Extend ChIP tag to d, and pileup to have a ChIP bedGraph. Extend
+	Control tag to d and 1,000bp, and pileup to two bedGraphs. (1000bp
+	one will be averaged to d size) Then calculate the maximum value
+	of these two tracks and a global background, to have a
+	local-lambda bedGraph.
+
+	Use -10log10poisson_pvalue as scores to generate a score track
+	before peak calling.
+
+	A general peak calling based on a score cutoff, min length of peak
+	and max gap between nearby peaks.
+
+	* Option changes.
+
+	Wiggle file output is removed. Now we only support bedGraph
+	output. The generation of bedGraph is highly recommended since it
+	will not cost extra time. In other words, bedGraph generation is
+	internally run even you don't want to save bedGraphs on disk, due
+	to the peak calling algorithm in MACS v2.
+
+	* cProb.pyx
+
+	We now can calculate poisson pvalue in log space so that the score
+	(-10*log10pvalue) will not have a upper limit of 3100 due to
+	precision of float number.
+
+	* Cython is adopted to speed up Python code.
 
 2011-02-28  Tao Liu  <taoliu@jimmy.harvard.edu>
 	Small fixes
