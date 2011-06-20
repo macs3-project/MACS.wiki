@@ -14,7 +14,7 @@ First version MACS was written by Yong Zhang and [Tao Liu](http://liulab.dfci.ha
 
 ## Source Code
 
-[Tao Liu](https://github.com/taoliu/MACS/)
+https://github.com/taoliu/MACS/
 
 ## Citation
 
@@ -24,7 +24,7 @@ Our paper has been [published](http://www.ncbi.nlm.nih.gov/sites/entrez?db=pubme
 
 This software is distributed under the terms of Artistic License. 
 
-* Contact
+## Contact
 
 If you have any comments, suggestions, questions, bug reports, etc,
 feel free to contact: macs dot supporter at gmail. And PLEASE attach
