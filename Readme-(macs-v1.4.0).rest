@@ -19,7 +19,7 @@ alone, or with control sample with the increase of specificity.
 
 Please check the file 'INSTALL' in the distribution.
 
-* Usage
+* Usage::
 
 
     Usage: macs14 <-t tfile> [-n name] [-g genomesize] [options]
