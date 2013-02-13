@@ -3,9 +3,9 @@
 ## Quick Links:
 
 1. How to [[Build Signal Track]]
-2. How to [[Call Broader Peak]]
-3. How to [[Deal With Pair-end Data]]
-4. How to [[Improve Resolution]]
+2. How to [[Call Narrow Peak]] and [[Improve Resolution]]
+3. How to [[Call Broader Peak]]
+4. How to [[Deal With Pair-end Data]]
 5. How to [[Exchange Speed for Memory Usage]]
 
 ## About
