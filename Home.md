@@ -6,7 +6,7 @@ Next generation parallel sequencing technologies made chromatin immunoprecipitat
 
 Now, the stable version is [[version 1.4.1]]
 
-And, the stable release of MACS2 is [[version 2.0.10]]. You can check out developing codes from [https://github.com/taoliu/MACS github]
+And, the stable release of MACS2 is [[version 2.0.10]]. You can check out developing codes from [https://github.com/taoliu/MACS|github]
 
 ## Author
 
