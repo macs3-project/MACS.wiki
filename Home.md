@@ -3,9 +3,10 @@
 ## Quick Links:
 
 1. How to [[Build Signal Track]]
-2. How to [[call broader peaks]]
-3. How to [[Deal With Pair-end data]]
-4. How to [[Improve resolution]]
+2. How to [[Call Broader Peak]]
+3. How to [[Deal With Pair-end Data]]
+4. How to [[Improve Resolution]]
+5. How to [[Exchange Speed for Memory Usage]]
 
 ## About
 
@@ -13,7 +14,7 @@ Next generation parallel sequencing technologies made chromatin immunoprecipitat
 
 Now, the stable version is [[version 1.4.1]]
 
-And, the stable release of MACS2 is [[version 2.0.10]]. You can check out developing codes from [Github](https://github.com/taoliu/MACS)
+And, the stable release of MACS2 is [[version 2.0.10]]. You can check out development codes from [Github](https://github.com/taoliu/MACS)
 
 ## Author
 
