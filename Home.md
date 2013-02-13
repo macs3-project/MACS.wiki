@@ -4,13 +4,13 @@
 
 Next generation parallel sequencing technologies made chromatin immunoprecipitation followed by sequencing (ChIP-Seq) a popular strategy to study genome-wide protein-DNA interactions, while creating challenges for analysis algorithms. We present Model-based Analysis of ChIP-Seq (MACS) on short reads sequencers such as Genome Analyzer (Illumina / Solexa). MACS empirically models the length of the sequenced ChIP fragments, which tends to be shorter than sonication or library construction size estimates, and uses it to improve the spatial resolution of predicted binding sites. MACS also uses a dynamic Poisson distribution to effectively capture local biases in the genome sequence, allowing for more sensitive and robust prediction. MACS compares favorably to existing ChIP-Seq peak-finding algorithms, is publicly available open source, and can be used for ChIP-Seq with or without control samples.
 
-Now, the newest version is [[version 1.4.1]]
+Now, the stable version is [[version 1.4.1]]
 
-And, the beta testing version is [[version 2.0.6]]
+And, the stable release of MACS2 is [[version 2.0.10]]. You can check out developing codes from [https://github.com/taoliu/MACS github]
 
 ## Author
 
-First version MACS was written by Yong Zhang and [Tao Liu](http://liulab.dfci.harvard.edu/~taoliu/) from Xiaole Shirley Liu's Lab. And Now Tao Liu is the main developer.
+First version MACS was written by Yong Zhang and [Tao Liu](http://liulab.dfci.harvard.edu/~taoliu/) from Xiaole Shirley Liu's Lab. And Now Tao Liu is the main developer. Ben Schiller helped with differential calling module and pair-end sequencing support. Many users of MACS community contribute their patches.
 
 ## Source Code
 
@@ -22,7 +22,7 @@ Our paper has been [published](http://www.ncbi.nlm.nih.gov/sites/entrez?db=pubme
 
 ## License
 
-This software is distributed under the terms of Artistic License. 
+This software is distributed under the terms of Artistic License. I am considering using a more relaxed open-source license in the future. 
 
 ## Contact
 
