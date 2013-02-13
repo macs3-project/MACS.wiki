@@ -7,6 +7,7 @@
 3. How to [[Call Broader Peak]]
 4. How to [[Deal With Pair-end Data]]
 5. How to [[Exchange Speed for Memory Usage]]
+6. How to [[Call Differential Binding events]]
 
 ## About
 
