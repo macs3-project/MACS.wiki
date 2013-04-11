@@ -11,5 +11,7 @@ human CTCF ChIP-seq, 65 Million reads, subsampled into 50, 40, 30, 20, 10, 5, 2 
 ### Command line
 `macs2 callpeak -t CTCF_XM.bed.gz -c Ctrl_XM.bed.gz -n XM --call-summit`
 
+For each depth, we ran MACS2 with the above command for five times. In the following figure, we drew the average runtime and memory usage together with standard derivation at each point. 
+
 [[time_vs_depth.pdf]]
 [[mem_vs_depth.pdf]]
