@@ -3,11 +3,12 @@
 ## Quick Links:
 
 0. Report of [[MACS2 CPU and Memory Usage]]
-1. How to [[Build Signal Track]]
-2. How to [[Call Narrow Peak]] and [[Improve Resolution]]
-3. How to [[Call Broader Peak]]
-4. How to [[Deal With Pair-end Data]]
-5. How to [[Call Differential Binding events]]
+1. How to [[Install MACS2]]
+2. How to [[Build Signal Track]]
+3. How to [[Call Narrow Peak]] and [[Improve Resolution]]
+4. How to [[Call Broader Peak]]
+5. How to [[Deal With Pair-end Data]]
+6. How to [[Call Differential Binding events]]
 
 ## About
 
