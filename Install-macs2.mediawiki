@@ -1,8 +1,8 @@
-== Location of Code ==
+=== Location of Code ===
 
 MACS2 can be found at PyPI website https://pypi.python.org/pypi/MACS2/  or at GitHub https://github.com/taoliu/MACS/
 
-== Typical Installation Instructions ==
+=== Typical Installation Instructions ===
 
 '''Platform'''
 :* *nix system including Linux, Mac OSX and other *nix variants
