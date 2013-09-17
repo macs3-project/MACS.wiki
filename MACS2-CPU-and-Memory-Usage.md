@@ -13,5 +13,4 @@ human CTCF ChIP-seq, we subsampled 65, 50, 40, 30, 20, 10, 5, 2 and 1 million re
 
 For each depth (X), we ran MACS2 with the above command for five times. In the following figure, we drew the average runtime and memory usage together with standard derivation at each point. 
 
-[[time_vs_depth.pdf]]
-[[mem_vs_depth.pdf]]
+[[time_mem_vs_depth.pdf]]
