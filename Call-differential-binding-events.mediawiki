@@ -36,7 +36,7 @@ The purpose of this step is to do a three ways comparisons to find out where in 
 Run this:
 
  $ macs2 bdgdiff --t1 cond1_treat_pileup.bdg --c1 cond1_control_lambda.bdg --t2 cond2_treat_pileup.bdg\
-   --c2 cond2_control_lambda.bdg --d1 12914669 --d2 14444786 -g 60 -l 120 -o diff_c1_vs_c2
+   --c2 cond2_control_lambda.bdg --d1 12914669 --d2 14444786 -g 60 -l 120 --o-prefix diff_c1_vs_c2
 
 You will get the following three files in working directory:
 
