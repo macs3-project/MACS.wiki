@@ -23,18 +23,39 @@ A *nix system including Linux, Mac OSX and other *nix variants
 * Type <pre>$ python setup.py install --prefix=/X/Y</pre>
 * Fix environments PATH and PYTHONPATH while necessary. 
 
-==Install MACS2/anything into your user space==
+==Install MACS2/any Python software into your user space==
 
 To install MACS2 globally is not always a good option, especially while you don't have permission to write to '/usr/' or /usr/local/', or you find the required Python library, Numpy, is not available in the system. Here are several options. Please use this instruction as a general guidance to install any Linux/Unix software to your own user space for full control.
 
-===Manually install anything to your home directory===
+===Manually install Python software to your home directory===
 Normally, Linux/Unix users tend to install software to their home directory where they can fully control, such as '/home/foobar'. To do so with Python setup script, first, you need to setup PYTHONPATH and PATH, type:
 <pre>$ export PYTHONPATH=$HOME/lib/python2.7/site-packages/:$PYTHONPATH</pre>
 <pre>$ export PATH=$HOME/bin/:$PATH</pre>
 then, install both Numpy and MACS2 by going to their source code directories: 
 <pre>$ python setup.py install --prefix=$HOME</pre>
-
+One thing you have to remember is that PYTHONPATH and PATH need to be set, by using export commands as previously shown, every time you enter the terminal/shell. To save your time, you can put the two export commands at the bottom of your '.bashrc' file if you are using BASH.
 
 ===The virtual environment===
 
-As a general recommendation to all people processing their own data on Linux/Unix and wondering how to control bioinformatics tools by themselves, the 'virtualenv' tool will help you. Google 'virtualenv' (https://virtualenv.pypa.io/en/latest/), there is a simple python script you can use, to make a virtual python environment isolated from the one for whole system and fully controlled by yourself. By activating it, your current environmental variables will be changed so that any software, not only python software, will be installed into this isolated environment. No need to ask administrators anymore. So you will have full control of installing, removing, updating tools. You may be able to find some good tutorial on virtualenv on the web.
+As a general recommendation to all people processing their own data on Linux/Unix and wondering how to control bioinformatics tools by themselves, the 'virtualenv' tool will help to establish a virtual environment that users can install/remove/upgrade software. The website for 'virtualenv' can be found at [https://virtualenv.pypa.io/en/latest/]. On the project PyPI page [https://pypi.python.org/pypi/virtualenv/], you can download the source code as a tar ball. You will find a script inside to make a virtual python environment isolated from the one for whole system:
+
+<pre>$ tar xvfz virtualenv-X.X.tar.gz
+$ cd virtualenv-X.X
+$ ls virtualenv.py
+</pre>
+
+Now you can create your own virtual environment located anywhere you want, for example '/home/foobar/MyVE':
+
+<pre>$ python virtualenv.py /home/foobar/MyVE
+</pre>
+
+Your own virtual environment now can be activated by this command
+
+<pre>$ source /home/foobar/MyVE/bin/activate
+</pre>
+And you will see your shell looks like:
+<pre>
+[MyVE]$
+</pre>
+
+In this environment, you can install/remove/upgrade any software especially python software you want since 'virtualenv' has activated or set all necessary environmental variables such as PATH or PYTHONPATH for you. Another advantage is that the 'pip' command will be set especially for this virtual environment so you can install/upgrade software as what we discussed in the section 'Easy installation through PyPI'. There is no need to ask administrators. You may be able to find some good tutorial on virtualenv on the web.
