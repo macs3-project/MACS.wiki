@@ -28,7 +28,9 @@ A *nix system including Linux, Mac OSX and other *nix variants
 To install MACS2 globally is not always a good option, especially while you don't have permission to write to '/usr/' or /usr/local/', or you find the required Python library, Numpy, is not available in the system. Here are several options. Please use this instruction as a general guidance to install any Linux/Unix software to your own user space for full control.
 
 #Manually install anything to your home directory
-
+:#Normally, Linux/Unix users tend to install software to their home directory where they can fully control, such as '/home/foobar'. To do so with Python setup script, first, you need to setup PYTHONPATH and PATH
+```Type <pre>$ export PYTHONPATH=$HOME/lib/python2.7/site-packages/:$PYTHONPATH```
+then use <pre>$ python setup.py install --prefix=$HOME</pre>. You may have to install both Numpy and MACS2 in such way. But remember, the
 
 
 #The virtual environment
