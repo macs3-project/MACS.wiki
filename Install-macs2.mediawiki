@@ -27,7 +27,7 @@ A *nix system including Linux, Mac OSX and other *nix variants
 
 To install MACS2 globally is not always a good option, especially while you don't have permission to write to '/usr/' or /usr/local/', or you find the required Python library, Numpy, is not available in the system. Here are several options. Please use this instruction as a general guidance to install any Linux/Unix software to your own user space for full control.
 
-#Manually install anything to your home directory
+===Manually install anything to your home directory===
 Normally, Linux/Unix users tend to install software to their home directory where they can fully control, such as '/home/foobar'. To do so with Python setup script, first, you need to setup PYTHONPATH and PATH, type:
 <pre>$ export PYTHONPATH=$HOME/lib/python2.7/site-packages/:$PYTHONPATH</pre>
 <pre>$ export PATH=$HOME/bin/:$PATH</pre>
@@ -35,6 +35,6 @@ then, install both Numpy and MACS2 by going to their source code directories:
 <pre>$ python setup.py install --prefix=$HOME</pre>
 
 
-#The virtual environment
+===The virtual environment===
 
 As a general recommendation to all people processing their own data on Linux/Unix and wondering how to control bioinformatics tools by themselves, the 'virtualenv' tool will help you. Google 'virtualenv' (https://virtualenv.pypa.io/en/latest/), there is a simple python script you can use, to make a virtual python environment isolated from the one for whole system and fully controlled by yourself. By activating it, your current environmental variables will be changed so that any software, not only python software, will be installed into this isolated environment. No need to ask administrators anymore. So you will have full control of installing, removing, updating tools. You may be able to find some good tutorial on virtualenv on the web.
