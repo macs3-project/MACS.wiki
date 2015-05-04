@@ -24,7 +24,8 @@ A *nix system including Linux, Mac OSX and other *nix variants
 * Fix environments PATH and PYTHONPATH while necessary. 
 
 ==Install MACS2/anything into your user space==
-:* To install MACS2 globally is not always a good option, especially while you don't have permission to write to '/usr/' or /usr/local/', or you find the required Python library, Numpy, is not available in the system. Here are several options. Please use this instruction as a general guidance to install any Linux/Unix software to your own user space for full control.
+
+To install MACS2 globally is not always a good option, especially while you don't have permission to write to '/usr/' or /usr/local/', or you find the required Python library, Numpy, is not available in the system. Here are several options. Please use this instruction as a general guidance to install any Linux/Unix software to your own user space for full control.
 
 #Manually install anything to your home directory
 
