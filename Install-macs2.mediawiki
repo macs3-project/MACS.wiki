@@ -15,7 +15,7 @@ A *nix system including Linux, Mac OSX and other *nix variants
 ===Easy installation through PyPI===
 * Follow [http://www.pip-installer.org/en/latest/installing.html this instruction] to get pip if it's not available in your system. You may want to check the solution of 'virtual environment', check the section 'The virtual environment' for detail.
 * Under command line, type <pre>$ pip install MACS2</pre> PyPI will install Numpy automatically if they are absent.
-* To upgrade, type <pre>$ pip install -U MACS2</pre>. It will check currently installed MACS2, compare the version with the one on PyPI repository, download and install new version while necessary.
+* To upgrade, type <pre>$ pip install -U MACS2</pre> It will check currently installed MACS2, compare the version with the one on PyPI repository, download and install new version while necessary.
 * Sometimes, you don't want pip to fix dependencies. For example, you already have a workable Numpy, and when 'pip install -U MACS2', pip downloads newest Numpy but unable to compile and install them. This will fail the whole installation. You can pass '--no-deps' option to pip and let it skip all dependencies. Type <pre>$ pip install -U --no-deps MACS2 </pre>
 
 ===Compile from source code===
