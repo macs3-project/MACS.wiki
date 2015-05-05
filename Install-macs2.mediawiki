@@ -14,8 +14,7 @@ A *nix system including Linux, Mac OSX and other *nix variants
 
 ===Compile from source code===
 * Normally, you need to have root permission to install software. If you want to install MACS2 to your user space, check the section "[[install-macs2#manually-install-python-software-to-your-home-directory|Manually install Python software to your home directory]]" for detail.
-* Download source code package from [https://pypi.python.org/pypi/MACS2/ MACS2 page on PyPI] then follow the instruction in [https://github.com/taoliu/MACS/blob/master/INSTALL.rst INSTALL file]. 
-* Type <pre>$ python setup.py install</pre>
+* Download source code package from [https://pypi.python.org/pypi/MACS2/ MACS2 page on PyPI] then type <pre>$ python setup.py install</pre>
 * If you don't have Numpy, install Numpy first either through source code (recommended) or rpm/dpkg (including numpy and numpy-dev).
 
 ===Easy installation through PyPI===
