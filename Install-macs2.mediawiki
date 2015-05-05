@@ -13,7 +13,7 @@ A *nix system including Linux, Mac OSX and other *nix variants
 * GCC compiler. As for Mac OSX users, it means you have to install Xcode then select 'install command line tools' within Xcode program. As a sidenote, current setup script for MACS2 needs GCC>=4.6 so that the optimization flag '-Ofast' can be accepted. If you have older version of GCC or saw an error complaining 'invalid option argument ‘-Ofast’', please manually download MACS2 source code and modify the 'setup.py' script to replace '-Ofast' with '-O3'. 
 
 ===Compile from source code===
-* Normally, you need to have root permission to install software. If you want to install MACS2 to your user space, check the section "[[install-macs2:manually install Python software to your home directory|Manually install Python software to your home directory]]" for detail.
+* Normally, you need to have root permission to install software. If you want to install MACS2 to your user space, check the section "[[install-macs2#manually-install-python-software-to-your-home-directory|Manually install Python software to your home directory]]" for detail.
 * Download source code package from [https://pypi.python.org/pypi/MACS2/ MACS2 page on PyPI] then follow the instruction in [https://github.com/taoliu/MACS/blob/master/INSTALL.rst INSTALL file]. 
 * Type <pre>$ python setup.py install</pre>
 * If you don't have Numpy, install Numpy first either through source code (recommended) or rpm/dpkg (including numpy and numpy-dev).
@@ -61,7 +61,7 @@ And you will see your shell looks like:
 [MyVE]$
 </pre>
 
-In this environment, you can install/remove/upgrade any software especially python software you want since 'virtualenv' has activated and set all necessary environmental variables such as PATH or PYTHONPATH for you. Another advantage is that the 'pip' command will be set especially for this virtual environment so you can install/upgrade software as what we discussed in the section 'Easy installation through PyPI'. For example:
+In this environment, you can install/remove/upgrade any software especially python software you want since 'virtualenv' has activated and set all necessary environmental variables such as PATH or PYTHONPATH for you. Another advantage is that the 'pip' command will be set especially for this virtual environment so you can install/upgrade software as what we discussed in the section "[[install-macs2#easy-installation-through-pypi|Easy installation through PyPI]]". For example:
 
 <pre>
 [MyVE]$ pip install numpy
