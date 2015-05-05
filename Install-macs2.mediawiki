@@ -60,4 +60,11 @@ And you will see your shell looks like:
 [MyVE]$
 </pre>
 
-In this environment, you can install/remove/upgrade any software especially python software you want since 'virtualenv' has activated or set all necessary environmental variables such as PATH or PYTHONPATH for you. Another advantage is that the 'pip' command will be set especially for this virtual environment so you can install/upgrade software as what we discussed in the section 'Easy installation through PyPI'. There is no need to ask administrators. You may be able to find some good tutorial on virtualenv on the web.
+In this environment, you can install/remove/upgrade any software especially python software you want since 'virtualenv' has activated and set all necessary environmental variables such as PATH or PYTHONPATH for you. Another advantage is that the 'pip' command will be set especially for this virtual environment so you can install/upgrade software as what we discussed in the section 'Easy installation through PyPI'. For example:
+
+<pre>
+[MyVE]$ pip install numpy
+[MyVE]$ pip install MACS2
+</pre>
+
+There is no need to ask administrators. You may be able to find some good tutorial on virtualenv on the web.
