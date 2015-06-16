@@ -2,9 +2,9 @@
 
 ## Quick Links:
 
-0. Report of [[MACS2 CPU and Memory Usage]]
+0. Report of [[MACS2 CPU and Memory Usage]] *need update*
 1. How to [[Install MACS2]]
-2. How to [[Build Signal Track]]
+2. How to [[Build Signal Track]] and How to [[Make Simple Coverage Track]]
 3. How to [[Call Narrow Peak]] and [[Improve Resolution]]
 4. How to [[Call Broader Peak]]
 5. How to [[Deal With Pair-end Data]]
