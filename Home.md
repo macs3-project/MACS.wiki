@@ -32,7 +32,7 @@ Our paper has been [published](http://www.ncbi.nlm.nih.gov/sites/entrez?db=pubme
 
 ## License
 
-This software is distributed under the terms of Artistic License. I am considering using a more relaxed open-source license in the future. 
+This software is distributed under the terms of BSD License. 
 
 ## Contact
 
