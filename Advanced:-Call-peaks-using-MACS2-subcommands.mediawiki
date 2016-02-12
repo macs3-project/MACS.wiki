@@ -1,0 +1,126 @@
+Over the years, I have got many emails from users asking if they can analyze their X-Seq (not ChIP-Seq) data using MACS2, or if they can turn on or off some features in ''callpeak'' for their special need. In most of cases, I would simply reply that they may have to find more dedicated tool for the type of your data, because the ''callpeak'' module is specifically designed and tuned for ChIP-Seq data. However, MACS2 in fact contains a suite of subcommands and if you can design a pipeline to combine them, you can analyze the data in a highly customized way. In this tutorial, I show how the MACS2 main function ''callpeak'' can be decomposed into a pipeline containing MACS2 subcommands, including ''filterdup'', ''predictd'', ''pileup'', ''bdgcmp'', ''bdgopt'', and ''bdgpeakcall'' (or ''bdgbroadcall'' in case of broad mark). To analyze your special data in a special way, you may need to skip some of the steps or tweak some of the parameters of certain steps. Now let's suppose we are dealing with the two testing files ''CTCF_ChIP_200K.bed.gz'' and ''CTCF_Control_200K.bed.gz'', that you can find in MACS2 github repository. 
+
+'''''Note, currently this tutorial won't work for Paired-end datasets.'''''
+
+<TableOfContents>
+
+===Step 1: Filter duplicates===
+
+In the first step of ChIP-Seq analysis by ''callpeak'', ChIP and control data need to be read and MACS2 will try to remove the redundant reads at each genomic loci. I won't go over the rationale, but just tell you how this can be done by ''filterdup'' subcommand. By default, the maximum number is 1, ''--keep-dup=1'', for ''callpeak''. To simulate this behavior, do this:
+
+<code>
+$ macs2 filterdup -i CTCF_ChIP_200K.bed.gz --keep-dup=1 -o CTCF_ChIP_200K_filterdup.bed
+$ macs2 filterdup -i CTCF_Control_200K.bed.gz --keep-dup=1 -o CTCF_Control_200K_filterdup.bed
+</code>
+
+You can set different number for ''--keep-dup'' or let MACS2 automatically decide the maximum allowed duplicated reads for each genomic loci for ChIP and control separately. Check ''macs2 filterdup -h'' for detail, and remember if you go with auto way, the genome size should be set accordingly. ```Note```, in the output, MACS2 will give you the number of reads kept after filtering, you'd better write the numbers down since we need them when we have to scale the ChIP and control signals to the same depth. In this case, the number is 199583 for ChIP and 199867 for control, and the ratio between them is 199583/199867=.99858
+
+=== Step 2: Decide the fragment length ''d'' ===
+
+This is an important step for MACS2 to analyze ChIP-Seq and also for other types of data since the location of sequenced read may only tell you the end of a DNA fragment that you are interested in (such as TFBS or DNA hypersensitive regions), and you have to estimate how long this DNA fragment is in order to recover the actual enrichment. You can also regard this as a data smoothing technic. You know that ''macs2 callpeak'' will output something like, it can identify certain number of pairs of peaks and it can predict the fragment length, or ''d'' in MACS2 terminology, using cross-correlation. In fact, you can also do this using ''predictd'' module. Normally, we only need to do this for ChIP data:
+
+<pre>
+$ macs2 predictd -i CTCF_ChIP_200K_filterdup.bed -g hs -m 5 50
+</pre>
+
+Here the ''-g'' (the genome size) need to be set according to your sample, and the mfold parameters have to be set reasonably. To simulate the default behavior of ''macs2 callpeak'', set ''-m 5 50''. Of course, you can tweak it. The output from ''predictd'' will tell you the fragment length ''d'', and in this example, it is '254'. Write the number down on your notebook since we will need it in the next step. Of course, if you do not want to extend the reads or you have a better estimation on fragment length, you can simply skip this step.
+
+=== Step 3: Extend ChIP sample to get ChIP coverage track ===
+
+Now you have estimated the fragment length, next, we can use MACS2 ''pileup'' subcommand to generate a pileup track in BEDGRAPH format for ChIP sample. Since we are dealing with ChIP-Seq data in this tutorial, we need to extend reads in 5' to 3' direction which is the default behavior of ''pileup'' function. If you are dealing with some DNAse-Seq data or you think the cutting site, that is detected by short read sequencing, is just in the ''middle'' of the fragment you are interested in, you need to use ''-B'' option to extend the read in both direction. Here is the command to simulate ''callpeak'' behavior:
+
+<pre>
+$ macs2 pileup -i CTCF_ChIP_200K_filterdup.bed -o CTCF_ChIP_200K_filterdup.pileup.bdg --extsize 254
+</pre>
+
+The file 'CTCF_ChIP_200K_filterdup.pileup.bdg' now contains the fragment pileup signals for ChIP sample.
+
+=== Step 4: Build local bias track from control ===
+
+By default, MACS2 ''callpeak'' function computes the local bias by taking the maximum bias from surrounding 1kb (set by --slocal), 10kb (set by --llocal), the size of fragment length ''d'' (predicted as what you got from ''predictd''), and the whole genome background. Here I show you how each of the bias is calculated and how they can be combined using the subcommands.
+
+==== The ''d'' background ====
+
+Basically, to create the background noise track, you need to extend the control read to both sides (-B option) using ''pileup'' function. The idea is that the cutting site from control sample contains the noise representing a region surrounding it. To do this, take half of ''d'' you got from ''predictd'', 127 (1/2 of 254) for our example, then:
+
+<pre>
+$ macs2 pileup -i CTCF_Control_200K_filterdup.bed -B --extsize 127 -o d_bg.bdg
+</pre> 
+
+The file 'd_bg.bdg' contains the ''d'' background from control.
+
+==== The slocal background ====
+
+Next, you can create a background noise track of slocal local window, or 1kb window by default. Simply imagine that each cutting site (sequenced read) represent a 1kb (default, you can tweak it) surrounding noise. So:
+
+<pre>
+$ macs2 pileup -i CTCF_Control_200K_filterdup.bed -B --extsize 500 -o 1k_bg.bdg
+</pre> 
+
+Note, here 500 is the 1/2 of 1k. Because the ChIP signal track was built by extending reads into ''d'' size fragments, we have to normalize the 1kb noise by multiplying the values by ''d''/slocal, which is 254/1000=0.254 in our example. To do so, use the ''bdgopt'' subcommand:
+
+<pre>
+$ macs2 bdgopt -i 1k_bg.bdg -m multiply -p 0.254 -o 1k_bg_norm.bdg
+</pre>
+
+The file '1k_bg_norm.bdg' contains the slocal background from control. Note, we don't have to do this for ''d'' background because the multiplier is simply 1.
+
+==== The llocal background ====
+
+The background noise from larger region can be generated in the same way as slocal backgound. The only difference is the size for extension. MACS2 ''callpeak'' by default asks for 10kb (you can change this value) surrounding window, so:
+
+<pre>
+$ macs2 pileup -i CTCF_Control_200K_filterdup.bed -B --extsize 5000 -o 10k_bg.bdg
+</pre> 
+
+The extsize has to be set as 1/2 of llocal. Then, the multiplier now is ''d''/llocal, or 0.0254 in our example.
+
+<pre>
+$ macs2 bdgopt -i 10k_bg.bdg -m multiply -p 0.0254 -o 10k_bg_norm.bdg
+</pre>
+
+The file '10k_bg_norm.bdg' now contains the slocal background from control. 
+
+==== The genome background ====
+
+The whole genome background can be calculated as ''the number of control reads/genome size*fragment length'', and in our example, it is 199867*254/2700000000 ~= .0188023. You don't need to run subcommands to build a genome background track since it's just a single value.
+
+==== Combine and generate the maximum background noise ====
+
+Now all the above background noises have to be combined and the maximum bias for each genomic location need be computed. This is the default behavior of MACS2 ''callpeak'', but you can have your own pipeline to include some of them or even make more noise (such as 5k or 50k background) then include more tracks. Here is the way to combine and get the maximum bias.
+
+Take the maximum between slocal (1k) and llocal (10k) background:
+<pre>
+macs2 bdgcmp -m max -t 1k_bg_norm.bdg -c 10k_bg_norm.bdg -o 1k_10k_bg_norm.bdg
+</pre>
+Then, take the maximum then by comparing with ''d'' background:
+<pre>
+macs2 bdgcmp -m max -t 1k_10k_bg_norm.bdg -c d_bg.bdg -o d_1k_10k_bg_norm.bdg
+</pre>
+Finally, combine with the genome wide background using ''bdgopt'' subcommand
+<pre>
+macs2 bdgopt -i d_1k_10k_bg_norm.bdg -m max -p .0188023 -o local_bias_raw.bdg
+</pre>
+
+Now the file 'local_bias_raw.bdg' is a BEDGRAPH file containing the raw local bias from control data.
+
+=== Step 5: Scale the ChIP and control to the same sequencing depth ===
+
+<pre>
+$ macs2 bdgopt -i local_bias_raw.bdg -m multiply -p .99858 -o local_bias.bdg
+</pre>
+
+=== Step 6: Compare ChIP and local lambda to get the scores in pvalue or qvalue ===
+
+<pre>
+$ macs2 bdgcmp -t CTCF_ChIP_200K_filterdup.pileup.bdg -c local_bias.bdg -m qpois -o CTCF_ChIP_200K_qvalue.bdg
+$ macs2 bdgcmp -t CTCF_ChIP_200K_filterdup.pileup.bdg -c local_bias.bdg -m ppois -o CTCF_ChIP_200K_pvalue.bdg
+</pre>
+
+=== Step 7: Call peaks on score track using a cutoff ===
+
+<pre>
+$ macs2 bdgpeakcall -i CTCF_ChIP_200K_qvalue.bdg -c 1.301 -l 245 -g 100 -o CTCF_ChIP_200K_peaks.bed
+</pre>
+
+''-c'' is -log10(0.05)=1.3 to simulate MACS2 callpeak default cutoff; ''-l'' is 245 which is the ''d''; ''-g'' is 100 which is the read length.
