@@ -9,7 +9,7 @@
 4. How to [[Call Broader Peak]]
 5. How to [[Deal With Pair-end Data]]
 6. How to [[Call Differential Binding events]]
-7. **Advanced Topic:** How to [[Call peaks using MACS2 subcommands|Advanced: Call peaks using MACS2 subcommands]] so that you can customize the analysis
+7. **Advanced Topic:** How to [[Call peaks using MACS2 subcommands|Advanced: Call peaks using MACS2 subcommands]] so that you can fully customize the analysis
 
 ## About
 
