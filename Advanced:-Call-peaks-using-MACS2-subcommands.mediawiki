@@ -1,4 +1,4 @@
-Over the years, I have got many emails from users asking if they can analyze their X-Seq (not ChIP-Seq) data using MACS2, or if they can turn on or off some features in ''callpeak'' for their special need. In most of cases, I would simply reply that they may have to find more dedicated tool for the type of your data, because the ''callpeak'' module is specifically designed and tuned for ChIP-Seq data. However, MACS2 in fact contains a suite of subcommands and if you can design a pipeline to combine them, you can analyze the data in a highly customized way. In this tutorial, I show how the MACS2 main function ''callpeak'' can be decomposed into a pipeline containing MACS2 subcommands, including ''filterdup'', ''predictd'', ''pileup'', ''bdgcmp'', ''bdgopt'', and ''bdgpeakcall'' (or ''bdgbroadcall'' in case of broad mark). To analyze your special data in a special way, you may need to skip some of the steps or tweak some of the parameters of certain steps. Now let's suppose we are dealing with the two testing files ''CTCF_ChIP_200K.bed.gz'' and ''CTCF_Control_200K.bed.gz'', that you can find in MACS2 github repository. 
+Over the years, I have got many emails from users asking if they can analyze their X-Seq (not ChIP-Seq) data using MACS2, or if they can turn on or off some features in ''callpeak'' for their special need. In most of cases, I would simply reply that they may have to find more dedicated tool for the type of your data, because the ''callpeak'' module is specifically designed and tuned for ChIP-Seq data. However, MACS2 in fact contains a suite of subcommands and if you can design a pipeline to combine them, you can control every single step and analyze your data in a highly customized way. In this tutorial, I show how the MACS2 main function ''callpeak'' can be decomposed into a pipeline containing MACS2 subcommands, including ''filterdup'', ''predictd'', ''pileup'', ''bdgcmp'', ''bdgopt'', and ''bdgpeakcall'' (or ''bdgbroadcall'' in case of broad mark). To analyze your special data in a special way, you may need to skip some of the steps or tweak some of the parameters of certain steps. Now let's suppose we are dealing with the two testing files ''CTCF_ChIP_200K.bed.gz'' and ''CTCF_Control_200K.bed.gz'', that you can find in MACS2 github repository. 
 
 '''''Note, currently this tutorial won't work for Paired-end datasets.'''''
 
@@ -6,14 +6,14 @@ Over the years, I have got many emails from users asking if they can analyze the
 
 ===Step 1: Filter duplicates===
 
-In the first step of ChIP-Seq analysis by ''callpeak'', ChIP and control data need to be read and MACS2 will try to remove the redundant reads at each genomic loci. I won't go over the rationale, but just tell you how this can be done by ''filterdup'' subcommand. By default, the maximum number is 1, ''--keep-dup=1'', for ''callpeak''. To simulate this behavior, do this:
+In the first step of ChIP-Seq analysis by ''callpeak'', ChIP and control data need to be read and the redundant reads at each genomic loci have to be removed. I won't go over the rationale, but just tell you how this can be done by ''filterdup'' subcommand. By default, the maximum number of allowed duplicated reads is 1, or ''--keep-dup=1'' for ''callpeak''. To simulate this behavior, do the following:
 
 <code>
 $ macs2 filterdup -i CTCF_ChIP_200K.bed.gz --keep-dup=1 -o CTCF_ChIP_200K_filterdup.bed
 $ macs2 filterdup -i CTCF_Control_200K.bed.gz --keep-dup=1 -o CTCF_Control_200K_filterdup.bed
 </code>
 
-You can set different number for ''--keep-dup'' or let MACS2 automatically decide the maximum allowed duplicated reads for each genomic loci for ChIP and control separately. Check ''macs2 filterdup -h'' for detail, and remember if you go with auto way, the genome size should be set accordingly. ```Note```, in the output, MACS2 will give you the number of reads kept after filtering, you'd better write the numbers down since we need them when we have to scale the ChIP and control signals to the same depth. In this case, the number is 199583 for ChIP and 199867 for control, and the ratio between them is 199583/199867=.99858
+You can set different number for ''--keep-dup'' or let MACS2 automatically decide the maximum allowed duplicated reads for each genomic loci for ChIP and control separately. Check ''macs2 filterdup -h'' for detail, and remember if you go with auto way, the genome size should be set accordingly. ```Note```, in the output, MACS2 will give you the final number of reads kept after filtering, you'd better write the numbers down since we need them when we have to scale the ChIP and control signals to the same depth. In this case, the number is 199583 for ChIP and 199867 for control, and the ratio between them is 199583/199867=.99858
 
 === Step 2: Decide the fragment length ''d'' ===
 
@@ -83,7 +83,7 @@ The file '10k_bg_norm.bdg' now contains the slocal background from control.
 
 ==== The genome background ====
 
-The whole genome background can be calculated as ''the number of control reads/genome size*fragment length'', and in our example, it is 199867*254/2700000000 ~= .0188023. You don't need to run subcommands to build a genome background track since it's just a single value.
+The whole genome background can be calculated as ''the number of control reads/genome size*fragment length'', and in our example, it is 199867*254/2700000000 ~= .0188023. You don't need to run subcommands to build a genome background track since it's just a single value. 
 
 ==== Combine and generate the maximum background noise ====
 
@@ -106,21 +106,36 @@ Now the file 'local_bias_raw.bdg' is a BEDGRAPH file containing the raw local bi
 
 === Step 5: Scale the ChIP and control to the same sequencing depth ===
 
+In order to compare ChIP and control signals, the ChIP pileup and control lambda have to be scaled to the same sequencing depth. The default behavior in ''callpeak'' module is to scale down the larger sample to the smaller one. This will make sure the noise won't be amplified through scaling and improve the specificity of the final results. In our example, the final number of reads for ChIP and control are 199583 and 199867 after filtering duplicates, so the control bias have to be scaled down by multiplying with the ratio between ChIP and control which is 199583/199867=.99858. To do so:
+
 <pre>
-$ macs2 bdgopt -i local_bias_raw.bdg -m multiply -p .99858 -o local_bias.bdg
+$ macs2 bdgopt -i local_bias_raw.bdg -m multiply -p .99858 -o local_lambda.bdg
 </pre>
+
+Now, I name the output file as 'local_lambda.bdg' since the values in the file can be regarded as the lambda (or expected value) and can be compared with ChIP signals using the local Poisson test.
 
 === Step 6: Compare ChIP and local lambda to get the scores in pvalue or qvalue ===
 
+Next, to find enriched regions and predict the so-called 'peaks', the ChIP signals and local lambda stored in BEDGRAPH file have to be compared using certain statistic model. To do so, you need to use ''bdgcmp'' module, which will output score for each basepair in the genome. You may wonder it may need a huge file to save score for each basepair in the genome, however the format BEDGRAPH can deal with the problem by merging nearby regions with the same score. So theoratically, the size of the output file for scores depends on the complexity of your data, and the maximum number of data points, if ''d'', ''slocal'', and ''llocal'' background are all used, is the minimum value of the genome size and approximately (#read_ChIP+#reads_control*3)*2, in our case about 1.6 million. The command to generate score tracks is
+
 <pre>
-$ macs2 bdgcmp -t CTCF_ChIP_200K_filterdup.pileup.bdg -c local_bias.bdg -m qpois -o CTCF_ChIP_200K_qvalue.bdg
+$ macs2 bdgcmp -t CTCF_ChIP_200K_filterdup.pileup.bdg -c local_lambda.bdg -m qpois -o CTCF_ChIP_200K_qvalue.bdg
+</pre>
+or
+<pre>
 $ macs2 bdgcmp -t CTCF_ChIP_200K_filterdup.pileup.bdg -c local_bias.bdg -m ppois -o CTCF_ChIP_200K_pvalue.bdg
 </pre>
 
+The 'CTCF_ChIP_200K_pvalue.bdg' or 'CTCF_ChIP_200K_qvalue.bdg' file contains the -log10(p-value)s or -log10(q-value)s for each basepair through local Poisson test, which means the ChIP signal at each basepair will be tested against the corresponding local lambda derived from control with Poisson model. '''Note''', if you follow this tutorial, then you won't get any '0' in the local lambda track because the smallest value is the whole genome background; however if you do not include genome background, you will see many '0's in local lambda which will crash the Poisson test. In this case, you need to set the 'pseudocount' for ''bdgcmp'' through ''-p'' option. The pseudocount will be added to both ChIP and local lambda values before Poisson test. The choice of pseudocount is mainly arbitrary and you can search on the web to see some discussion. But in general, higher the pseudocount, higher the specificity and lower the sensitivity. 
+
 === Step 7: Call peaks on score track using a cutoff ===
+
+The final task of peak calling is to just take the scores and call those regions higher than certain cutoff. We can use the ''bdgpeakcall'' function for narrow peak calling and ''bdgrroadcall'' for broad peak calling, and I will only cover the usage of ''bdgpeakcall'' in this tutorial. It looks simple however there are extra two parameters for the task. First, if two nearby regions are both above cutoff but the region in-between is lower, and if the region in-between is small enough, we should merge the two nearby regions together into a bigger one and tolerate the fluctuation. This value is set as the read length in MACS2 ''callpeak'' function since the read length represent the resolution of the dataset. As for ''bdgpeakcall'', you need to get the read length information from Step 1 or by checking the raw fastq file and set the ''-g'' option. Secondly, we don't want to call too many small 'peaks' so we need to have a minimum length for the peak. MACS2 ''callpeak'' function automatically uses the fragment size ''d'' as the parameter of minimum length of peak, and as for ''bdgpeakcall'', you need to set the ''-l'' option as the ''d'' you got from Step 2. Last, you have to set the cutoff value. Remember the scores in the output from ''bdgcmp'' are in -log10 form, so if you need the cutoff as 0.05, the -log10 value is about 1.3. If you need to convert values between -log10 scale and linear scale, you can ask google, for example, searching '-log10(0.05)' will give you [https://www.google.com/#q=-log10(0.05) 1.30102999566]. The final command is like:
 
 <pre>
 $ macs2 bdgpeakcall -i CTCF_ChIP_200K_qvalue.bdg -c 1.301 -l 245 -g 100 -o CTCF_ChIP_200K_peaks.bed
 </pre>
 
-''-c'' is -log10(0.05)=1.3 to simulate MACS2 callpeak default cutoff; ''-l'' is 245 which is the ''d''; ''-g'' is 100 which is the read length.
+The output is in fact a narrowPeak format file (a type of BED file) which contains locations of peaks and the summit location in the last column.
+
+=== Summary ===
