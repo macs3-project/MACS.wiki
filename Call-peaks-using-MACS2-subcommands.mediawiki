@@ -39,7 +39,7 @@ The file 'CTCF_ChIP_200K_filterdup.pileup.bdg' now contains the fragment pileup 
 
 By default, MACS2 '''callpeak''' function computes the local bias by taking the maximum bias from surrounding 1kb (set by --slocal), 10kb (set by --llocal), the size of fragment length ''d'' (predicted as what you got from '''predictd'''), and the whole genome background. Here I show you how each of the bias is calculated and how they can be combined using the subcommands.
 
-==== ''d'' background ====
+==== The ''d'' background ====
 
 Basically, to create the background noise track, you need to extend the control read to both sides (-B option) using '''pileup''' function. The idea is that the cutting site from control sample contains the noise representing a region surrounding it. To do this, take half of ''d'' you got from '''predictd''', 127 (1/2 of 254) for our example, then:
 
@@ -49,7 +49,7 @@ $ macs2 pileup -i CTCF_Control_200K_filterdup.bed -B --extsize 127 -o d_bg.bdg
 
 The file 'd_bg.bdg' contains the ''d'' background from control.
 
-==== slocal background ====
+==== The slocal background ====
 
 Next, you can create a background noise track of slocal local window, or 1kb window by default. Simply imagine that each cutting site (sequenced read) represent a 1kb (default, you can tweak it) surrounding noise. So:
 
@@ -65,7 +65,7 @@ $ macs2 bdgopt -i 1k_bg.bdg -m multiply -p 0.254 -o 1k_bg_norm.bdg
 
 The file '1k_bg_norm.bdg' contains the slocal background from control. Note, we don't have to do this for ''d'' background because the multiplier is simply 1.
 
-==== llocal background ====
+==== The llocal background ====
 
 The background noise from larger region can be generated in the same way as slocal backgound. The only difference is the size for extension. MACS2 '''callpeak''' by default asks for 10kb (you can change this value) surrounding window, so:
 
@@ -81,11 +81,11 @@ $ macs2 bdgopt -i 10k_bg.bdg -m multiply -p 0.0254 -o 10k_bg_norm.bdg
 
 The file '10k_bg_norm.bdg' now contains the slocal background from control. 
 
-==== genome background ====
+==== The genome background ====
 
 The whole genome background can be calculated as '''the number of control reads/genome size*fragment length''', and in our example, it is 199867*254/2700000000 ~= .0188023. You don't need to run subcommands to build a genome background track since it's just a single value.
 
-==== combine and generate the maximum background noise ====
+==== Combine and generate the maximum background noise ====
 
 Now all the above background noises have to be combined and the maximum bias for each genomic location need be computed. This is the default behavior of MACS2 '''callpeak''', but you can have your own pipeline to include some of them or even make more noise (such as 5k or 50k background) then include more tracks. Here is the way to combine and get the maximum bias.
 
@@ -106,7 +106,21 @@ Now the file 'local_bias_raw.bdg' is a BEDGRAPH file containing the raw local bi
 
 === Step 5: Scale the ChIP and control to the same sequencing depth ===
 
+<pre>
+$ macs2 bdgopt -i local_bias_raw.bdg -m multiply -p .99858 -o local_bias.bdg
+</pre>
+
 === Step 6: Compare ChIP and local lambda to get the scores in pvalue or qvalue ===
+
+<pre>
+$ macs2 bdgcmp -t CTCF_ChIP_200K_filterdup.pileup.bdg -c local_bias.bdg -m qpois -o CTCF_ChIP_200K_qvalue.bdg
+$ macs2 bdgcmp -t CTCF_ChIP_200K_filterdup.pileup.bdg -c local_bias.bdg -m ppois -o CTCF_ChIP_200K_pvalue.bdg
+</pre>
 
 === Step 7: Call peaks on score track using a cutoff ===
 
+<pre>
+$ macs2 bdgpeakcall -i CTCF_ChIP_200K_qvalue.bdg -c 1.301 -l 245 -g 100 -o CTCF_ChIP_200K_peaks.bed
+</pre>
+
+''-c'' is -log10(0.05)=1.3 to simulate MACS2 callpeak default cutoff; ''-l'' is 245 which is the ''d''; ''-g'' is 100 which is the read length.
