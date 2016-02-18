@@ -10,6 +10,8 @@ In the first step of ChIP-Seq analysis by ''callpeak'', ChIP and control data ne
 
 <code>
 $ macs2 filterdup -i CTCF_ChIP_200K.bed.gz --keep-dup=1 -o CTCF_ChIP_200K_filterdup.bed
+</code>
+<code>
 $ macs2 filterdup -i CTCF_Control_200K.bed.gz --keep-dup=1 -o CTCF_Control_200K_filterdup.bed
 </code>
 
