@@ -3,7 +3,7 @@ In this page, I describe how to use MACS v2 to generate signal track by comparin
 <TableOfContents>
 
 === Install ===
-Currently, MACS2 is on PyPI: https://pypi.python.org/pypi/MACS2/. Installation or upgrade can be done by pip or easy_install command. The current version is 2.0.10.20130528.
+Currently, MACS2 is on PyPI: https://pypi.python.org/pypi/MACS2/. Installation or upgrade can be done by pip or easy_install command. The current version is 2.1.1.20160309.
 
 Please notice that MACS2 requires [http://www.python.org Python2.7] and [http://numpy.scipy.org/ numpy].
 
