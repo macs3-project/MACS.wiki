@@ -93,7 +93,7 @@ If the correlation is good enough, you can combine replicates and run MACS2 agai
 === Run MACS2 combining replicates. ===
 You don't need to use "samtools merge", just
 
- $ macs2 callpeak -t H3K36me1_EE_rep1.bam H3K36me1_EE_rep2.bam -c Input_EE_rep1.bam Input_EE_rep2.bam -B --nomodel --shiftsize 73 --SPMR -g ce -n H3K36me1_EE
+ $ macs2 callpeak -t H3K36me1_EE_rep1.bam H3K36me1_EE_rep2.bam -c Input_EE_rep1.bam Input_EE_rep2.bam -B --nomodel --extsize 147 --SPMR -g ce -n H3K36me1_EE
 
 Then use the similar approaches as step 2 and 3 to generate signal tracks in bigWig format.
 
