@@ -23,11 +23,11 @@ Here is a tutorial to process ChIP-seq data to generate signal tracks:
 
 === Run MACS2 main program ===
 
- $ macs2 callpeak -t H3K36me1_EE_rep1.bam -c Input_EE_rep1.bam  -B --nomodel --shiftsize 73 --SPMR -g ce -n H3K36me1_EE_rep1
+ $ macs2 callpeak -t H3K36me1_EE_rep1.bam -c Input_EE_rep1.bam  -B --nomodel --extsize 147 --SPMR -g ce -n H3K36me1_EE_rep1
 
 Here:
 
- * --nomodel and --shiftsize 73 tell MACS2 use 146bp as fragment size to pileup sequencing reads.
+ * --nomodel and --extsize 147 tell MACS2 use 147bp as fragment size to pileup sequencing reads.
  * -g ce lets MACS2 consider C elegans genome as background. Set it as 'dm' for fly or 'hs' for human
  * -B --SPMR ask MACS2 to generate pileup signal file of 'fragment pileup per million reads' in bedGraph format.
 
