@@ -85,7 +85,7 @@ The file '10k_bg_norm.bdg' now contains the slocal background from control.
 
 ==== The genome background ====
 
-The whole genome background can be calculated as ''the number of control reads/genome size*fragment length'', and in our example, it is 199867*254/2700000000 ~= .0188023. You don't need to run subcommands to build a genome background track since it's just a single value. 
+The whole genome background can be calculated as ''the number of control_reads*fragment_length/genome_size'', and in our example, it is 199867*254/2700000000 ~= .0188023. You don't need to run subcommands to build a genome background track since it's just a single value. 
 
 ==== Combine and generate the maximum background noise ====
 
