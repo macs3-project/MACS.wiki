@@ -17,7 +17,7 @@ Next generation parallel sequencing technologies made chromatin immunoprecipitat
 
 Now, the stable version is [version 1.4.3](https://pypi.python.org/pypi/MACS).
 
-And, the stable release of MACS2 is [version 2.0.10](https://pypi.python.org/pypi/MACS2/). You can check out development codes from [Github](https://github.com/taoliu/MACS)
+And, the stable release of MACS2 is [version 2.1.2](https://pypi.python.org/pypi/MACS2/). You can check out development codes from [Github](https://github.com/taoliu/MACS)
 
 ## Author
 
